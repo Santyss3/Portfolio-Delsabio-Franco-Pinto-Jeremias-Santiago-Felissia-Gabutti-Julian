@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/index.css">
+    <title><%= title  %> | Mueblelandia </title>
+</head>
+
+<%- include('../partials/header.ejs') %>
+    <main>
+        <section class="admin-table">
+            <span class="admin-table__add">Agregar producto<a href="/admin/create"><iconify-icon icon="bxs:plus-square"
+                        style="color:#c64c5e; font-size: 40px;"></iconify-icon></a></span>
+            <header class="admin-table__header">
+                <h3>sku</h3>
+                <h3>Producto</h3>
+            </header>
+            <% data.forEach(product=> { %>
+                <article class="admin-table__row">
+                    <p>
+                        <%= product.sku %>
+                    </p>
+                    <p>
+                        <%= product.product_name %>
+                    </p>
+                    <span class="admin-buttons-container">
+                        <a href="/admin/edit/<%=product.product_id %>"><iconify-icon icon="mdi:pencil"
+                                style="color: #0056b3"></iconify-icon></a>
+                        <form action="/admin/delete/<%=product.product_id %>?_method=DELETE" method="POST"
+                            enctype="application/x-www-form-urlencoded">
+                            <button type="submit"><iconify-icon icon="heroicons-solid:trash"
+                                    style="color: #f33;"></iconify-icon></button>
+                        </form>
+                    </span>
+
+
+                </article>
+                <% }); %>
+
+        </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+        <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+        </body>
+
+        </html>

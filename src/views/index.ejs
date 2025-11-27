@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/index.css">
+    <title><%= title  %> | Etapa IV </title>
+</head>
+
+<%- include('./partials/header') %>
+
+
+<main class="main">
+
+    <div class="main__top-banner top-banner">
+        <h1>Portfolio</h1>
+        <p class="top-banner__text">Visita nuestros mejores proyectos <3!</p>
+        <br>
+        <p>:</p>
+        <div id="countdown" class="top-banner__countdown"></div>
+
+    </div>
+
+    <!-- Sección de Imagen Principal -->
+    <section class="main__image">
+        <picture class="main__image-picture">
+            <source media="(max-width: 768px)" srcset="img/branding/banner-mobile.png">
+            <source media="(min-width: 769px)" srcset="img/branding/banner-dekstop.png">
+            <img class="main__image-img" src="img/branding/banner-dekstop.png" alt="portfolio">
+        </picture>
+    </section>
+
+    <!-- Sección de Preguntas Frecuentes -->
+    <section class="main__faq faq" id="faq">
+        <h2 class="faq__title">Preguntas Frecuentes</h2>
+        <div class="faq__item faq-item">
+            <button class="faq-item__question faq-question">
+                Cuanto tardaron en hacerlo?
+                <i class="faq-item__icon fas fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-item__answer faq-answer">
+                <p>Los 3 proyectos estan hechos en 1 mes.</p>
+            </div>
+        </div>
+        <div class="faq__item faq-item">
+            <button class="faq-item__question faq-question">
+                Como surgieron las ideas?
+                <i class="faq-item__icon fas fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-item__answer faq-answer">
+                <p>bucamos facilitar el acceso a la indurmentaria de la liga argentina lo mismo en la PokeAPI.</p>
+            </div>
+        </div>
+        <div class="faq__item faq-item">
+            <button class="faq-item__question faq-question">
+                ¿Que problemas les surgieron?
+                <i class="faq-item__icon fas fa-chevron-down arrow"></i>
+            </button>
+            <div class="faq-item__answer faq-answer">
+                <p>En la base de datos tuvimos mala formacion y tuvimos que aprender de forma autodidacta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Suscripción al Newsletter -->
+    <section class="main__newsletter newsletter">
+        <h2 class="newsletter__title">¡No te pierdas nuestras Paginas!</h2>
+        <p class="newsletter__text">Suscríbete y recibe notificaciones de las mejores paginas</p>
+        <form class="newsletter__form" id="newsletter-form">
+            <input class="newsletter__input" type="email" placeholder="Ingresa tu email" required>
+            <button class="newsletter__button" type="submit">Suscribirme</button>
+        </form>
+    </section>
+
+</main>
+
+
+    <%- include('./partials/footer') %>
+    <script src="/js/home.js"></script>
+
+</body>
+</html>

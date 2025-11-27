@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/edit.css">
+    <title><%= title  %> | Mueblelandia </title>
+</head>
+
+<%- include('../partials/header') %>
+
+    <main id="edit" class="container">
+        <div class="section-titulos-principales">
+            <h2 class="edit__title section-titulos-principales">EDITAR ITEM</h2>
+        </div>
+        <form class="edit__form" action="/admin/edit/<%= product.product_id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+            <div class="form__flex">
+                <div class="form__box--flex">
+                    <label class="form__label" for="category">Categoría:</label>
+                    <select class="form__select" name="category" id="category" required>
+                        <option value="1" <%= product.category_id == 1 ? 'selected' : '' %>>Sofas</option>
+                        <option value="2" <%= product.category_id == 2 ? 'selected' : '' %>>Mesas</option>
+                        <option value="3" <%= product.category_id == 3 ? 'selected' : '' %>>Sillas</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form__box--flex">
+                <label class="form__label" for="name">Nombre del producto:</label>
+                <input class="form__input" type="text" name="name" id="name" value="<%= product.product_name%>"
+                    required>
+            </div>
+            <div>
+                <textarea name="description" id="description" cols="30" rows="10" value=""
+                    required><%= product.product_description%></textarea>
+            </div>
+            <div class="form__flex">
+                <div class="form__box--flex">
+                    <label class="form__label" for="sku">SKU:</label>
+                    <input class="form__input" type="text" name="sku" id="sku" value="<%= product.sku%>" required>
+                </div>
+                <div class="form__box--flex">
+                    <label class="form__label" for="price">Precio:</label>
+                    <div class="form__input--wrapper"><span>$</span><input class="form__input" type="text" name="price"
+                            id="price" data-type="currency" value="<%= product.price%>"></div>
+                </div>
+                <div class="form__box--flex">
+                    <label class="form__label" for="stock">Stock:</label>
+                    <div class="form__input--wrapper"><input class="form__input" type="text" name="stock" id="stock"
+                            value="<%= product.stock%>" required><span>unidades</span></div>
+                </div>
+            </div>
+            <div class="form__flex">
+                <div class="form__box--flex">
+                    <label class="form__label" for="discount">Descuento:</label>
+                    <div class="form__input--wrapper"><input class="form__input" type="text" name="discount"
+                            id="discount" value="<%= product.discount%>" required><span>%</span></div>
+                </div>
+            </div>
+            <div class="form__box--flex">
+                <label class="form__label" for="image1_edit">imagen:</label>
+                <input type="file" name="images" id="image1_edit" accept="image/*">
+            </div>
+            <div class="form__box--flex">
+                <div class="edit__img">
+                    <img src="/img/<%=product.image_front %>" alt="<%=product.image_front %>">
+                </div>
+            </div>
+            <div>
+                <input class="btn btn--primary btn--large" type="submit" value="Modificar Producto">
+                <input class="btn btn--primary btn--large" type="reset" value="Limpiar">
+            </div>
+        </form>
+    </main>
+    <%- include('../partials/footer') %>    
+
+    <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.1.0/dist/iconify-icon.min.js"></script>
+</body>
+</html>

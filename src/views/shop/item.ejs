@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/index.css">
+    <title><%= title  %> | Portolio </title>
+</head>
+
+<%- include('../partials/header') %>    
+
+    <main class="container">
+        <section class="item">
+            <% if (item) { %>
+                <img class="card-item__img--front" src="/<%= item.img_product %>" alt="<%= item.product_description %>">
+                <article class="item__info">
+                    <h3 class="item__name"><%= item.product_name %></h3>
+                    <p class="item__description"><%= item.product_description %></p>
+                </article>
+            <% } else { %>
+                <p>Producto no encontrado.</p>
+            <% } %>
+            
+                <form class="item__cart" action="<%= item.Link %>" method="GET" enctype="application/x-www-form-urlencoded">
+                    
+                    <button class="item__submit btn btn--primary btn--medium" type="submit" >Ver la pagina</button>
+                </form>
+            </article>
+        </section>
+    </main>
+    <%- include('../partials/footer') %>    
+</body>
+
+</html>
